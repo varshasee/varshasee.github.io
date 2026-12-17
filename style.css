@@ -1,0 +1,55 @@
+/* One stylesheet for the whole site. Mobile-first: base styles are for phones,
+   the @media block at the bottom widens things on bigger screens. */
+
+:root {
+  --text: #1a1a1a;      /* near-black body text: high contrast on white */
+  --muted: #555;        /* secondary text, still passes WCAG AA contrast */
+  --accent: #0b5cad;    /* link colour */
+  --bg: #ffffff;
+  --line: #e2e2e2;
+}
+
+/* Respect people who set their device to dark mode */
+@media (prefers-color-scheme: dark) {
+  :root { --text: #ececec; --muted: #b0b0b0; --accent: #7ab8ff; --bg: #121212; --line: #333; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 42rem;          /* keeps lines short enough to read comfortably */
+  padding: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: var(--accent); }
+
+header { border-bottom: 1px solid var(--line); padding-bottom: 0.75rem; margin-bottom: 1.5rem; }
+.site-name { font-weight: 700; text-decoration: none; color: var(--text); }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.5rem; }
+nav a { text-decoration: none; }
+nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+
+h1 { font-size: 1.75rem; line-height: 1.25; }
+h2 { font-size: 1.3rem; margin-top: 2rem; }
+h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+.lede { font-size: 1.15rem; }
+.meta { color: var(--muted); font-size: 0.95rem; }
+.proof li { margin-bottom: 0.5rem; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--line); }
+
+footer { margin-top: 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+@media (min-width: 48rem) {
+  body { padding: 2rem 1rem; }
+  header { display: flex; justify-content: space-between; align-items: baseline; }
+  nav { margin-top: 0; }
+  h1 { font-size: 2.1rem; }
+}
